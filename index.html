@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculateur de gain journalier de trader</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Calculateur de gain journalier</h1>
+      <p class="subtitle">
+        Estimez rapidement le résultat moyen de votre journée de trading.
+      </p>
+
+      <form id="calculator-form" novalidate>
+        <label>
+          Capital engagé (€)
+          <input id="capital" type="number" min="0" step="0.01" value="10000" required />
+        </label>
+
+        <label>
+          Nombre de trades par jour
+          <input id="trades" type="number" min="1" step="1" value="5" required />
+        </label>
+
+        <label>
+          Taux de réussite (%)
+          <input id="winrate" type="number" min="0" max="100" step="0.1" value="55" required />
+        </label>
+
+        <label>
+          Gain moyen par trade gagnant (%)
+          <input id="avg-win" type="number" min="0" step="0.01" value="1.4" required />
+        </label>
+
+        <label>
+          Perte moyenne par trade perdant (%)
+          <input id="avg-loss" type="number" min="0" step="0.01" value="1" required />
+        </label>
+
+        <label>
+          Frais journaliers (commissions + slippage) (€)
+          <input id="fees" type="number" min="0" step="0.01" value="15" required />
+        </label>
+
+        <button type="submit">Calculer</button>
+      </form>
+
+      <section class="result" aria-live="polite">
+        <h2>Résultat estimé</h2>
+        <p id="daily-gain">Gain journalier attendu : —</p>
+        <p id="roi">ROI quotidien attendu : —</p>
+        <p id="break-even">Winrate de break-even : —</p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
